@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kontak - KHUBBA SPACE</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <link href="css/style.css" rel="stylesheet" />
+
+    <style>
+      /* --- CUSTOM THEME (HIJAU EMERALD) --- */
+      :root {
+        --primary: #155e55; /* Hijau Emerald */
+        --dark-green: #0b2e29; /* Hijau Gelap */
+        --light: #f2f7f6;
+        --text-gray: #666666;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-gray);
+        background-color: #fff;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Playfair Display", serif;
+        color: var(--dark-green);
+      }
+
+      /* Utility */
+      .text-primary {
+        color: var(--primary) !important;
+      }
+      .bg-primary {
+        background-color: var(--primary) !important;
+      }
+      .border-primary {
+        border-color: var(--primary) !important;
+      }
+
+      /* --- NAVBAR STYLING (Sesuai Beranda) --- */
+      .navbar {
+        background: #fff !important;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+      }
+      .navbar-brand h1 {
+        color: var(--dark-green);
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 2rem;
+        margin: 0;
+      }
+      .nav-link {
+        font-weight: 500;
+        color: var(--dark-green) !important;
+        margin-left: 15px;
+        transition: 0.3s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary) !important;
+      }
+
+      /* --- HERO HEADER --- */
+      .hero-header {
+        /* Menggunakan gambar lokal */
+        background: linear-gradient(rgba(11, 46, 41, 0.7), rgba(11, 46, 41, 0.7)), url("img/hero-bg.jpg");
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 50vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 4rem;
+      }
+      .hero-title {
+        color: #fff;
+        font-size: 3.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .breadcrumb-item a {
+        color: #ddd;
+        text-decoration: none;
+      }
+      .breadcrumb-item.active {
+        color: var(--primary);
+        font-weight: bold;
+      }
+
+      /* --- CONTACT FORM & MAPS --- */
+      .form-control {
+        border-radius: 0;
+        padding: 15px;
+        border: 1px solid #eee;
+        background-color: var(--light);
+      }
+      .form-control:focus {
+        box-shadow: none;
+        border-color: var(--primary);
+        background-color: #fff;
+      }
+      .btn-square {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-primary {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        border-radius: 0;
+        padding: 15px;
+        transition: 0.3s;
+      }
+      .btn-primary:hover {
+        background-color: var(--dark-green);
+        border-color: var(--dark-green);
+      }
+
+      /* --- FOOTER STYLING --- */
+      .footer {
+        background-color: var(--dark-green);
+        margin-top: 5rem;
+        padding-top: 5rem;
+        color: #fff;
+      }
+      .footer h3,
+      .footer h5 {
+        color: #fff !important;
+      }
+      .footer p,
+      .footer a {
+        color: #cfdcd9;
+      }
+      .footer a {
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .footer a:hover {
+        color: var(--primary);
+        letter-spacing: 1px;
+      }
+
+      .footer-btn-square {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .footer-btn-square:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      /* KOTAK TUGAS MAHASISWA - MENONJOL */
+      .student-box {
+        background: rgba(255, 255, 255, 0.05); /* Transparan halus */
+        border: 1px solid rgba(255, 255, 255, 0.2); /* Border tipis */
+        padding: 2rem;
+        margin-top: 3rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        border-radius: 4px;
+        position: relative;
+      }
+      /* Aksen garis hijau di kiri */
+      .student-box::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background-color: var(--primary);
+        border-top-left-radius: 4px;
+        border-bottom-left-radius: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-fluid sticky-top bg-white shadow-sm">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light py-3 py-lg-0">
+          <a href="beranda.html" class="navbar-brand">
+            <h1 class="m-0 text-uppercase"><i class="fa fa-layer-group text-primary me-2"></i>KHUBBA SPACE</h1>
+          </a>
+          <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+              <a href="beranda.html" class="nav-item nav-link">Beranda</a>
+              <a href="tentang.html" class="nav-item nav-link">Tentang Kami</a>
+              <a href="layanan.html" class="nav-item nav-link">Layanan</a>
+              <a href="galeri.html" class="nav-item nav-link">Galeri</a>
+              <a href="kontak.html" class="nav-item nav-link active">Kontak</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="container-fluid hero-header">
+      <div class="container text-center">
+        <h1 class="display-3 mb-3 animated slideInDown hero-title">Hubungi Kami</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-center mb-0 animated slideInDown">
+            <li class="breadcrumb-item"><a href="beranda.html">Beranda</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Kontak</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <div class="container-fluid py-5">
+      <div class="container py-5">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px">
+          <h4 class="text-primary text-uppercase fw-bold" style="letter-spacing: 2px">Konsultasi Gratis</h4>
+          <h1 class="mb-4 fw-bold">Mari Wujudkan Ruang <span class="text-primary">Impian Anda</span></h1>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-6">
+            <div class="d-flex flex-column justify-content-between h-100">
+              <div class="bg-light p-4 mb-4 border border-1">
+                <div class="d-flex align-items-center mb-3">
+                  <div class="btn-square bg-white text-primary me-3 border border-1">
+                    <i class="fa fa-map-marker-alt"></i>
+                  </div>
+                  <span>Jl. Dr. Cipto, Semarang, Jawa Tengah</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                  <div class="btn-square bg-white text-primary me-3 border border-1">
+                    <i class="fa fa-phone-alt"></i>
+                  </div>
+                  <span>+62 812 3456 7890</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <div class="btn-square bg-white text-primary me-3 border border-1">
+                    <i class="fa fa-envelope"></i>
+                  </div>
+                  <span>info@khubbaspace.com</span>
+                </div>
+              </div>
+
+              <div class="position-relative h-100 w-100" style="min-height: 400px; border: 1px solid #ddd">
+                <iframe
+                  class="position-absolute w-100 h-100"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.226077611384!2d110.42677931477327!3d-6.982626394955839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e708cbf95838597%3A0x62967262260d535!2sJl.%20Dr.%20Cipto%2C%20Semarang!5e0!3m2!1sen!2sid!4v1625050000000!5m2!1sen!2sid"
+                  frameborder="0"
+                  style="border: 0"
+                  allowfullscreen=""
+                  aria-hidden="false"
+                  tabindex="0"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="bg-light p-5 h-100 d-flex flex-column justify-content-center border border-1">
+              <h3 class="mb-4 fw-bold text-dark">Kirim Pesan</h3>
+              <p class="mb-4 text-muted">Isi formulir di bawah ini untuk mendiskusikan proyek Anda atau sekadar bertanya mengenai layanan kami.</p>
+
+              <form>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input type="text" class="form-control" id="name" placeholder="Nama Lengkap" />
+                      <label for="name">Nama Lengkap</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-floating">
+                      <input type="email" class="form-control" id="email" placeholder="Email Anda" />
+                      <label for="email">Email Anda</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <input type="text" class="form-control" id="subject" placeholder="Subjek" />
+                      <label for="subject">Subjek / Jenis Proyek</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-floating">
+                      <textarea class="form-control" placeholder="Tulis pesan disini" id="message" style="height: 150px"></textarea>
+                      <label for="message">Pesan / Detail Kebutuhan</label>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-primary w-100 py-3 fw-bold" type="submit">Kirim Pesan</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid footer">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <h3 class="mb-4 fw-bold text-uppercase"><i class="fa fa-layer-group text-primary me-2"></i>KHUBBA SPACE</h3>
+            <p>Ruang adalah cerminan diri. Kami hadir untuk memastikan cerminan itu terlihat sempurna dan elegan.</p>
+            <div class="d-flex pt-2">
+              <a class="footer-btn-square me-2" href="#"><i class="fab fa-twitter"></i></a>
+              <a class="footer-btn-square me-2" href="#"><i class="fab fa-facebook-f"></i></a>
+              <a class="footer-btn-square me-0" href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h5 class="mb-4 fw-bold">Alamat Kami</h5>
+            <p><i class="fa fa-map-marker-alt me-3 text-primary"></i>Jl. Dr. Cipto, Semarang</p>
+            <p><i class="fa fa-phone-alt me-3 text-primary"></i>+62 812 3456 7890</p>
+            <p><i class="fa fa-envelope me-3 text-primary"></i>info@khubbaspace.com</p>
+            <p class="mb-0"><i class="fa fa-clock me-3 text-primary"></i>Senin - Jumat: 09.00 - 17.00</p>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h5 class="mb-4 fw-bold">Tautan Cepat</h5>
+            <div class="d-flex flex-column justify-content-start">
+              <a class="mb-2" href="beranda.html"><i class="fa fa-angle-right me-2"></i>Beranda</a>
+              <a class="mb-2" href="tentang.html"><i class="fa fa-angle-right me-2"></i>Tentang Kami</a>
+              <a class="mb-2" href="layanan.html"><i class="fa fa-angle-right me-2"></i>Layanan</a>
+              <a class="mb-2" href="galeri.html"><i class="fa fa-angle-right me-2"></i>Galeri</a>
+              <a href="kontak.html"><i class="fa fa-angle-right me-2"></i>Kontak</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="student-box">
+              <p class="mb-1 text-white-90">Tugas ini dibuat guna memenuhi tugas Ujian Akhir Semester Mata Kuliah Desain Web yang diampu oleh Bapak Febrian Murti Dewanto, SE, M.Kom.</p>
+              <p class="mb-0 fw-bold text-white fs-5 mt-2">Nama: Khubba Adila Gusmian | NPM: 24670037 | Kelas: 3A Informatika</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright border-top border-secondary py-4 text-center text-md-start">
+          <div class="row">
+            <div class="col-md-6 mb-3 mb-md-0">&copy; <a class="text-primary" href="#">KHUBBA SPACE</a>, All Right Reserved.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

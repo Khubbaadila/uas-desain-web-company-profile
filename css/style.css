@@ -1,0 +1,242 @@
+/* =========================================
+   STYLE KHUSUS KHUBBA SPACE (FINAL TEAL & ICON FIX)
+   ========================================= */
+
+/* 1. IMPORT FONT (WAJIB ADA DI PALING ATAS) */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* 2. SETTING WARNA (HIJAU TEAL) */
+:root {
+  --primary: #13635d; /* Hijau Teal (Original) */
+  --secondary: #1a1a1a; /* Hitam */
+  --light: #f8f9fa;
+  --dark: #111111;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+/* 3. RESET FONT GLOBAL (MEMAKSA POPPINS) */
+/* Kita gunakan !important agar font bawaan template tertimpa */
+* {
+  font-family: var(--font-body) !important;
+}
+
+/* Judul tetap Playfair Display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand,
+.display-4 {
+  font-family: var(--font-heading) !important;
+  font-weight: 700;
+}
+
+/* ============================================================
+   4. PROTEKSI IKON (SOLUSI IKON HILANG/KOTAK)
+   Bagian ini memaksa browser menggunakan Font Awesome untuk ikon
+   ============================================================ */
+.fa,
+.fas,
+.far {
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
+.fab {
+  font-family: "Font Awesome 5 Brands" !important; /* Khusus Brand (FB, IG, Twitter) */
+}
+.bi {
+  font-family: "bootstrap-icons" !important;
+}
+
+/* 5. WARNA & TOMBOL */
+.text-primary {
+  color: var(--primary) !important;
+}
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 30px;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-square {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* 6. NAVBAR (TAMPILAN BERSIH) */
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: var(--secondary);
+  font-weight: 500;
+  margin-left: 25px;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+  color: var(--primary);
+}
+
+.navbar-light .navbar-nav .nav-link::after {
+  display: none;
+}
+
+/* 7. HERO & CEO SECTION */
+.hero-header {
+  background-color: #f2f7f7;
+}
+
+.ceo-section {
+  background-color: #fff;
+  border-top: 1px solid #eee;
+}
+
+.ceo-image-wrapper {
+  padding: 10px;
+  border: 2px solid var(--primary);
+  display: inline-block;
+  background: #fff;
+}
+
+.ceo-image-wrapper img {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* 8. ANIMASI KARTU */
+.service-item,
+.portfolio-item {
+  transition: transform 0.3s;
+}
+.service-item:hover,
+.portfolio-item:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   9. FOOTER (PERBAIKAN TOTAL)
+   ========================================= */
+.footer {
+  background-color: #0b3b37 !important; /* Hijau Tua Gelap (Dark Teal) */
+  color: #e5e5e5;
+  padding-top: 3rem;
+}
+
+.footer h3,
+.footer h5 {
+  color: #fff !important;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Link Menu Footer */
+.footer-link {
+  display: block;
+  color: #b0c4c3 !important; /* Abu-hijau terang */
+  text-decoration: none;
+  transition: 0.3s;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.footer-link:hover {
+  color: #fff !important;
+  padding-left: 8px; /* Animasi geser */
+}
+
+/* TOMBOL SOSMED FOOTER (FIXED) */
+.footer .d-flex a.btn-square {
+  display: inline-flex !important; /* Wajib flex agar icon di tengah */
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1) !important; /* Latar transparan */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important; /* Paksa icon putih */
+  margin-right: 8px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+/* Pastikan Ikon Font Awesome terbaca di dalam tombol ini */
+.footer .d-flex a.btn-square i {
+  font-family: "Font Awesome 5 Brands" !important; /* Khusus ikon sosmed */
+  font-style: normal;
+}
+
+.footer .d-flex a.btn-square:hover {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  transform: translateY(-3px);
+}
+
+/* COPYRIGHT */
+.copyright {
+  margin-top: 40px;
+  padding: 25px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  color: #b0c4c3;
+}
+
+.copyright a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.back-to-top {
+  position: fixed;
+  display: none;
+  right: 45px;
+  bottom: 45px;
+  z-index: 99;
+  background-color: var(--primary);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+}
